@@ -1,4 +1,4 @@
-## Import
+# Import
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ColonelParrot/feedbackplus@master/src/feedbackplus.min.css" />
@@ -11,7 +11,7 @@ Importing html2canvas is optional, but will provide better browser support:
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
 ```
 
-## Snippets
+# Snippets
 
 Instantiation:
 
@@ -59,7 +59,7 @@ feedbackPlus.showEditDialog(
 );
 ```
 
-## Core Methods
+# Core Methods
 
 - `capture(timeout)` - *Promise* - captures a screenshot of the current page
 - `showEditDialog(bitmap, onComplete, onCancel)` - shows a dialog that allows user to edit the bitmap
@@ -67,7 +67,7 @@ feedbackPlus.showEditDialog(
 - `closeEditDialog()` - closes the edit dialog
 - `canvasToBitmap(canvas)` - *Promise* - converts a canvas to `ImageBitmap`, can be used when the user finishes editing their screenshot
 
-### `capture(timeout)`
+## `capture(timeout)`
 
 Captures a screenshot of the current page.
 
@@ -82,7 +82,7 @@ By default it uses the browser's display API to take the screenshot. However, if
 
 An `ImageBitmap` of the screen. This can then be drawn to a canvas via the [`drawImage`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/drawImage) method
 
-### `showEditDialog(bitmap, onComplete, onCancel)`
+## `showEditDialog(bitmap, onComplete, onCancel)`
 
 Shows a dialog to edit the bitmap passed as a parameter.
 
@@ -94,7 +94,7 @@ Supports highlighting and hiding info.
 - `onComplete` - callback called when the user finished editing. Has a parameter: `canvas`, the result of the editing
 - `onCancel` - callback called if the user cancels
 
-### `isSupported()`
+## `isSupported()`
 
 Checks whether the user's browser/device supports FeedbackPlus. Will account for the presence of html2canvas.
 
@@ -102,13 +102,13 @@ Checks whether the user's browser/device supports FeedbackPlus. Will account for
 
 `true` if supported, `false` if not.
 
-### `closeEditDialog()`
+## `closeEditDialog()`
 
 Closes the edit dialog. Each dialog is associated with an instance of the class.
 
 Should be called in the `onCOmplete` and `onCancel` callbacks for `showEditDialog`.
 
-### `canvasToBitmap(canvas)`
+## `canvasToBitmap(canvas)`
 
 Converts a canvas to an `ImageBitmap`. Should be used on the `canvas` in the `onComplete` callback to convert it to a bitmap, which can then be redrawn to the canvas.
 
@@ -116,5 +116,20 @@ Converts a canvas to an `ImageBitmap`. Should be used on the `canvas` in the `on
 
 - `bitmap` - an `ImageBitmap`
 
-<hr>
+# Customization
+
+FeedbackPlus is easily customizable.
+
+## CSS
+
+You can customize the styling of FeedbackPlus by selecting the elements exclusively with the `feedbackplus` class. You may need to add the `!important` rule to override default styling.
+
+## JS
+
+For more advanced customization, you may need to get the elements in your JS.
+
+You can get the modal and backdrop element via the `modal` and `backdrop` properties in your instantiated `FeedbackPlus` object respectively.
+
+<hr/>
+
 Happy hacking!
