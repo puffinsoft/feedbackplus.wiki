@@ -5,6 +5,7 @@
 <script src="https://cdn.jsdelivr.net/gh/ColonelParrot/feedbackplus@master/src/feedbackplus.min.js" defer></script>
 ```
 
+## Browser Support Bonus
 Importing html2canvas is optional, but will provide better browser support:
 
 ```html
