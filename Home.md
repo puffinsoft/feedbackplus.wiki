@@ -63,7 +63,7 @@ feedbackPlus.showEditDialog(
 # Core Methods
 
 - `capture(timeout)` - *Promise* - captures a screenshot of the current page
-- `showEditDialog(bitmap, onComplete, onCancel)` - shows a dialog that allows user to edit the bitmap
+- `showEditDialog(bitmap, onComplete, onCancel, options)` - shows a dialog that allows user to edit the bitmap
 - `isSupported()` - *boolean* - checks whether the current browser supports FeedbackPlus
 - `closeEditDialog()` - closes the edit dialog
 - `canvasToBitmap(canvas)` - *Promise* - converts a canvas to `ImageBitmap`, can be used when the user finishes editing their screenshot
@@ -83,7 +83,7 @@ By default it uses the browser's display API to take the screenshot. However, if
 
 An `ImageBitmap` of the screen. This can then be drawn to a canvas via the [`drawImage`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/drawImage) method
 
-## `showEditDialog(bitmap, onComplete, onCancel)`
+## `showEditDialog(bitmap, onComplete, onCancel, options)`
 
 Shows a dialog to edit the bitmap passed as a parameter.
 
@@ -94,6 +94,12 @@ Supports highlighting and hiding info.
 - `bitmap` - an `ImageBitmap` that will be edited
 - `onComplete` - callback called when the user finished editing. Has a parameter: `canvas`, the result of the editing
 - `onCancel` - callback called if the user cancels
+- `options` - options for the dialog.
+
+### `options`
+
+- `allowHighlight` - when set to `false`, highlighting is disabled
+- `allowHide` - when set to `false`, hiding is disabled
 
 ## `isSupported()`
 
