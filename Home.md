@@ -59,7 +59,7 @@ feedbackPlus.showEditDialog(
   function (canvas) {
     // done
     FeedbackPlus.canvasToBitmap(canvas).then(({ bitmap }) => {
-      drawBitmapToCanvas(bitmap);
+      canvas.getContext("2d").drawImage(bitmap, 0, 0);
       feedbackPlus.closeEditDialog();
     });
   },
