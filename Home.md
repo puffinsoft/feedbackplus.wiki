@@ -18,6 +18,10 @@ Importing html2canvas is optional, but will provide better browser support:
 npm i feedbackplus
 ```
 
+```js
+import FeedbackPlus from 'feedbackplus/src/feedbackplus'
+```
+
 # Snippets
 
 Instantiation:
